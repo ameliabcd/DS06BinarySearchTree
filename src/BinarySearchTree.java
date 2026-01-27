@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.Math.max;
+
 /**
  * Binary Search Tree implementation in Java.
  *
@@ -27,6 +29,14 @@ public class BinarySearchTree {
     public void insert(int value) {
         // TODO: Implement this method
         // Hint: Use a recursive helper method
+        if(root==null)
+        {
+            root=new TreeNode(value);
+        }
+        else
+        {
+            this.insertHelper(root,value);
+        }
     }
 
     /**
@@ -38,6 +48,7 @@ public class BinarySearchTree {
     public boolean search(int value) {
         // TODO: Implement this method
         // Hint: Use recursion and leverage BST property
+        return this.searchHelper(root,value);
     }
 
     /**
@@ -50,6 +61,7 @@ public class BinarySearchTree {
         // TODO: Implement this method
         // Hint: Handle three cases - leaf, one child, two children
         // For two children, use inorder successor or predecessor
+        this.deleteHelper(this.getRoot(),value);
     }
 
     /**
@@ -61,6 +73,12 @@ public class BinarySearchTree {
     public int findMin() {
         // TODO: Implement this method
         // Hint: Keep going left!
+        TreeNode current=this.getRoot();
+        while(current.left!=null)
+        {
+            current=current.left;
+        }
+        return current.data;
     }
 
     /**
@@ -72,6 +90,12 @@ public class BinarySearchTree {
     public int findMax() {
         // TODO: Implement this method
         // Hint: Keep going right!
+        TreeNode current=this.getRoot();
+        while(current.right!=null)
+        {
+            current=current.right;
+        }
+        return current.data;
     }
 
     /**
@@ -83,7 +107,25 @@ public class BinarySearchTree {
         // TODO: Implement this method
         // Hint: Left -> Root -> Right
         // Should return values in sorted order!
+        ArrayList<TreeNode> ans=new ArrayList<>();
+        if(this.getRoot()==null)
+        {
+            return null;
+        }
+        this.inorderTraversalHelper(this.getRoot(),ans);
+        return ans;
     }
+    private void inorderTraversalHelper(TreeNode node,ArrayList<TreeNode> tree)
+    {
+        if(node==null)
+        {
+            return;
+        }
+        inorderTraversalHelper(node.left,tree);
+        tree.add(node);
+        inorderTraversalHelper(node.right,tree);
+    }
+
 
     /**
      * Perform a preorder traversal of the BST.
@@ -93,7 +135,26 @@ public class BinarySearchTree {
     public List preorderTraversal() {
         // TODO: Implement this method
         // Hint: Root -> Left -> Right
+        ArrayList<TreeNode> ans=new ArrayList<>();
+        if(this.getRoot()==null)
+        {
+            return null;
+        }
+        this.preorderTraversalHelper(this.getRoot(),ans);
+        return ans;
     }
+    private void preorderTraversalHelper(TreeNode node,ArrayList<TreeNode> tree)
+    {
+        if(node==null)
+        {
+            return;
+        }
+        tree.add(node);
+        preorderTraversalHelper(node.left,tree);
+        preorderTraversalHelper(node.right,tree);
+
+    }
+
 
     /**
      * Perform a postorder traversal of the BST.
@@ -103,6 +164,23 @@ public class BinarySearchTree {
     public List postorderTraversal() {
         // TODO: Implement this method
         // Hint: Left -> Right -> Root
+        ArrayList<TreeNode> ans=new ArrayList<>();
+        if(this.getRoot()==null)
+        {
+            return null;
+        }
+        this.postorderTraversalHelper(this.getRoot(),ans);
+        return ans;
+    }
+    private void postorderTraversalHelper(TreeNode node,ArrayList<TreeNode> tree)
+    {
+        if(node==null)
+        {
+            return;
+        }
+        preorderTraversalHelper(node.left,tree);
+        preorderTraversalHelper(node.right,tree);
+        tree.add(node);
     }
 
     /**
@@ -115,6 +193,22 @@ public class BinarySearchTree {
     public int height() {
         // TODO: Implement this method
         // Hint: Use recursion - height = 1 + max(left height, right height)
+        if(isEmpty())
+        {
+            return -1;
+        }
+        return this.heightHelper(this.getRoot());
+    }
+    private int heightHelper(TreeNode node) {
+        // TODO: Implement this method
+        // Hint: Use recursion - height = 1 + max(left height, right height)
+        int num;
+        if(node==null)
+        {
+            return -1;
+        }
+        num = 1 + max(heightHelper(node.left), heightHelper(node.right));
+        return num;
     }
 
     /**
@@ -125,7 +219,15 @@ public class BinarySearchTree {
     public int size() {
         // TODO: Implement this method
         // Hint: Recursively count nodes
+        if(isEmpty())
+        {
+            return 0;
+        }
+        //System.out.println(this.inorderTraversal().size());
+        return this.inorderTraversal().size();
     }
+
+
 
     /**
      * Check if the BST is empty.
@@ -134,6 +236,9 @@ public class BinarySearchTree {
      */
     public boolean isEmpty() {
         // TODO: Implement this method
+        if(this.getRoot()==null)
+            return true;
+        return false;
     }
 
     /**
@@ -151,8 +256,93 @@ public class BinarySearchTree {
     // ========================================
 
     // Example helper method structure:
-    // private TreeNode insertHelper(TreeNode node, int value) {
-    //     // Your code here
-    // }
+     private TreeNode insertHelper(TreeNode node, int value) {
+         if(node==null)
+         {
+             return new TreeNode(value);
+         }
+         if(node.data==value)
+         {
+             return node;
+         }
+
+         if(value<node.data)
+         {
+          node.left=insertHelper(node.left,value);
+         }
+         if(value>node.data)
+         {
+             node.right=insertHelper(node.right,value);
+         }
+         return node;
+     }
+
+    private boolean searchHelper(TreeNode node, int value) {
+        if(node==null)
+        {
+            return false;
+        }
+        if(node.data==value)
+        {
+            return true;
+        }
+
+        if(value<node.data)
+        {
+            return searchHelper(node.left,value);
+        }
+        else
+        {
+            return searchHelper(node.right,value);
+        }
+    }
+
+
+    private TreeNode deleteHelper(TreeNode node, int value) {
+        if(node==null) //nothing to delete
+        {
+            return null;
+        }
+
+        if(value<node.data) //too small
+        {
+            node.left=deleteHelper(node.left,value);
+        }
+        if(value>node.data) //too big
+        {
+            node.right=deleteHelper(node.right,value);
+        }
+        else if(value==node.data) //find the value
+        {
+            if(node.left==null&&node.right==null) //no children
+            {
+                return null;
+            }
+            if(node.left!=null && node.right!=null) //two children
+            {
+                TreeNode rightnode=node.right;
+                while(rightnode.left!=null)
+                {
+                    rightnode=rightnode.left;
+                }
+                node.data= rightnode.data;
+                node.right=deleteHelper(node.right,rightnode.data);
+            }
+            else //one children
+            {
+                if(node.left!=null)
+                {
+                    return node.left;
+                }
+                else
+                {
+                    return node.right;
+                }
+            }
+        }
+
+        return node;
+    }
+
 
 }
