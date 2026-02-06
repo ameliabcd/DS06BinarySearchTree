@@ -35,7 +35,7 @@ public class BinarySearchTree {
         }
         else
         {
-            this.insertHelper(root,value);
+            this.root=insertHelper(root,value);
         }
     }
 
@@ -61,7 +61,7 @@ public class BinarySearchTree {
         // TODO: Implement this method
         // Hint: Handle three cases - leaf, one child, two children
         // For two children, use inorder successor or predecessor
-        this.deleteHelper(this.getRoot(),value);
+        this.root=deleteHelper(this.getRoot(),value);
     }
 
     /**
@@ -178,8 +178,8 @@ public class BinarySearchTree {
         {
             return;
         }
-        preorderTraversalHelper(node.left,tree);
-        preorderTraversalHelper(node.right,tree);
+        postorderTraversalHelper(node.left,tree);
+        postorderTraversalHelper(node.right,tree);
         tree.add(node);
     }
 
